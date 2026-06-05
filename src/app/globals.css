@@ -1,26 +1,84 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #dbeafe;
+  --foreground: #0f172a;
+  --accent: #494dff;
+  --accent-hover: #3a3fe6;
+  --buy: #f64a0e;
+  --muted: #bfdbfe;
+  --surface: #c7ddff;
+  --card: #b8d4ff;
+  --muted-text: #334155;
+  --border: #93c5fd;
+  --star: #f5c74d;
+  --heart: #ff4f49;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-accent: var(--accent);
+  --color-buy: var(--buy);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-muted-text: var(--muted-text);
+  --color-border: var(--border);
+  --color-star: var(--star);
+  --color-heart: var(--heart);
+  --font-sans: var(--font-montserrat);
+  --font-body: var(--font-source-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-source-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: rgba(73, 77, 255, 0.35);
+  color: #0f172a;
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #1e40af 0%, #3b82f6 45%, #93c5fd 100%);
+}
+
+.hero-wave {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='%23dbeafe' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'/%3E%3C/svg%3E");
+  background-position: 50% 110%;
+  background-size: 100% auto;
+  background-repeat: no-repeat;
+}
+
+.demo-card-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(15, 23, 42, 0.85) 0%,
+    rgba(30, 64, 175, 0.35) 50%,
+    transparent 100%
+  );
+}
+
+.feature-icon-ring {
+  box-shadow: 0 10px 40px rgba(73, 77, 255, 0.25);
+}
+
+.testimonial-card {
+  box-shadow: 0 5px 30px rgba(30, 64, 175, 0.12);
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
